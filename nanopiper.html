@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NANOPIPER — Informasi Produk Nanopatch Antidiabetes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --violet: #5B4FCF;
+    --violet-deep: #3B2FA0;
+    --violet-light: #EDE9FF;
+    --green: #10B981;
+    --green-light: #D1FAE5;
+    --bg: #F6F5FF;
+    --white: #FFFFFF;
+    --ink: #1E1B4B;
+    --ink-muted: #6B6894;
+    --radius-card: 20px;
+    --radius-pill: 100px;
+    --shadow-card: 0 4px 24px rgba(91,79,207,0.10);
+    --shadow-hover: 0 8px 40px rgba(91,79,207,0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 72px;
+    background: rgba(246,245,255,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(91,79,207,0.08);
+  }
+  .nav-logo {
+    font-weight: 800; font-size: 1.1rem;
+    background: linear-gradient(135deg, var(--violet), var(--green));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--ink-muted); font-size: .875rem;
+    font-weight: 600; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--violet); }
+
+  .topline {
+    display: flex; align-items: center; gap: .75rem; flex-wrap: wrap;
+    margin-top: 72px; padding: .9rem 5vw 0;
+    color: var(--ink-muted); font-size: .8rem;
+  }
+  .topline strong { color: var(--ink); }
+  .info-pill {
+    display: inline-flex; align-items: center; gap: .45rem;
+    background: rgba(91,79,207,0.08); color: var(--violet-deep);
+    border: 1px solid rgba(91,79,207,0.12);
+    border-radius: var(--radius-pill); padding: .35rem .8rem;
+    font-weight: 700;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: calc(100vh - 72px);
+    display: grid; grid-template-columns: 1.2fr .8fr; gap: 2rem;
+    align-items: center;
+    padding: 2.25rem 5vw 3rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 70% 40%, rgba(91,79,207,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 50% at 20% 80%, rgba(16,185,129,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-text { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--violet-light); color: var(--violet);
+    font-size: .78rem; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; padding: .35rem 1rem;
+    border-radius: var(--radius-pill); margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: var(--violet); display: block; }
+
+  .hero h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    line-height: 1.1; letter-spacing: -0.03em;
+    color: var(--ink); margin-bottom: 1.25rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--violet); }
+  .hero-sub {
+    font-size: 1rem; color: var(--ink-muted); max-width: 620px;
+    line-height: 1.75; margin-bottom: 1.5rem;
+  }
+
+  .hero-intent {
+    max-width: 620px; margin-bottom: 1.5rem; display: grid; gap: .75rem;
+  }
+  .intent-row {
+    display: flex; flex-wrap: wrap; gap: .5rem;
+  }
+  .intent-chip {
+    padding: .45rem .8rem; border-radius: var(--radius-pill);
+    background: white; color: var(--ink-muted); font-size: .78rem;
+    border: 1px solid rgba(91,79,207,0.10); font-weight: 600;
+  }
+  .intent-chip strong { color: var(--ink); }
+
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--violet); color: #fff;
+    padding: .8rem 1.8rem; border-radius: var(--radius-pill);
+    font-weight: 700; font-size: .9rem; text-decoration: none;
+    transition: background .2s, transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 16px rgba(91,79,207,0.35);
+  }
+  .btn-primary:hover { background: var(--violet-deep); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(91,79,207,0.4); }
+  .btn-ghost {
+    border: 2px solid var(--violet); color: var(--violet);
+    padding: .78rem 1.8rem; border-radius: var(--radius-pill);
+    font-weight: 700; font-size: .9rem; text-decoration: none;
+    transition: all .2s;
+  }
+  .btn-ghost:hover { background: var(--violet-light); }
+
+  .hero-panel {
+    position: relative; z-index: 1;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(91,79,207,0.1);
+    border-radius: 28px;
+    box-shadow: var(--shadow-card);
+    padding: 1.25rem;
+  }
+  .hero-panel h3 {
+    font-size: .88rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--violet); margin-bottom: .8rem;
+  }
+  .hero-panel-list { display: grid; gap: .75rem; }
+  .hero-panel-item {
+    background: white; border-radius: 18px; padding: .9rem 1rem;
+    border: 1px solid rgba(91,79,207,0.08);
+  }
+  .hero-panel-item .kicker {
+    font-size: .72rem; color: var(--ink-muted); text-transform: uppercase;
+    letter-spacing: .08em; margin-bottom: .25rem; font-weight: 700;
+  }
+  .hero-panel-item strong { display: block; font-size: .95rem; margin-bottom: .25rem; }
+  .hero-panel-item p { font-size: .82rem; color: var(--ink-muted); line-height: 1.6; }
+  .hero-panel-foot {
+    margin-top: .9rem; padding-top: .9rem; border-top: 1px solid rgba(91,79,207,0.08);
+    font-size: .78rem; color: var(--ink-muted);
+  }
+
+  /* Hero Visual — animated molecule */
+  .hero-visual {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    height: 520px;
+  }
+  .molecule-canvas {
+    width: 100%; height: 100%;
+    position: absolute; top: 0; left: 0;
+  }
+
+  .canvas-overlay {
+    position: relative; z-index: 1; width: min(100%, 360px);
+    background: rgba(255,255,255,0.88);
+    border: 1px solid rgba(91,79,207,0.08);
+    border-radius: 28px; padding: 1.1rem 1.2rem;
+    box-shadow: var(--shadow-card);
+    margin-top: auto; margin-bottom: 1rem;
+  }
+  .canvas-overlay .title {
+    font-size: .78rem; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--ink-muted); font-weight: 700; margin-bottom: .8rem;
+  }
+  .canvas-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .canvas-metric {
+    border-radius: 16px; padding: .8rem .9rem; background: #F8FAFC;
+    border: 1px solid rgba(91,79,207,0.06);
+  }
+  .canvas-metric strong { display: block; font-size: .95rem; color: var(--violet-deep); }
+  .canvas-metric span { display: block; font-size: .75rem; color: var(--ink-muted); margin-top: .15rem; }
+
+  /* Team badge */
+  .hero-team-card {
+    position: absolute; bottom: 2rem; left: 5vw;
+    background: var(--white); border-radius: 16px;
+    padding: .9rem 1.4rem;
+    box-shadow: var(--shadow-card);
+    display: flex; align-items: center; gap: .9rem;
+    animation: floatUp .6s ease both;
+  }
+  .team-icon {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--violet), #9B8DFF);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .team-info small { display: block; color: var(--ink-muted); font-size: .72rem; }
+  .team-info strong { font-size: .85rem; }
+
+  /* ── STATS STRIP ── */
+  .stats {
+    padding: 1rem 5vw 2rem;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+  }
+  .stat-card {
+    background: var(--white); border-radius: var(--radius-card);
+    padding: 1.4rem 1.6rem;
+    box-shadow: var(--shadow-card);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .stat-card .label {
+    font-size: .72rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--ink-muted); margin-bottom: .4rem;
+  }
+  .stat-card .value {
+    font-size: 1.9rem; font-weight: 800; color: var(--violet);
+    letter-spacing: -0.04em; line-height: 1;
+  }
+  .stat-card .desc { font-size: .78rem; color: var(--ink-muted); margin-top: .3rem; }
+  .stat-card.green .value { color: var(--green); }
+
+  /* ── SECTION GENERIC ── */
+  .section { padding: 5rem 5vw; }
+  .section-eyebrow {
+    font-size: .72rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .1em; color: var(--violet); margin-bottom: .75rem;
+  }
+  .section-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    letter-spacing: -0.03em; line-height: 1.15;
+    max-width: 640px; margin-bottom: 1rem;
+  }
+  .section-lead {
+    color: var(--ink-muted); max-width: 560px; font-size: .95rem;
+    line-height: 1.75; margin-bottom: 2.5rem;
+  }
+
+  .info-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .info-card {
+    background: var(--white); border-radius: var(--radius-card);
+    padding: 1.2rem 1.25rem; box-shadow: var(--shadow-card);
+    border: 1px solid rgba(91,79,207,0.06);
+  }
+  .info-card .eyebrow {
+    font-size: .72rem; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--violet); font-weight: 800; margin-bottom: .5rem;
+  }
+  .info-card h4 { font-size: .96rem; margin-bottom: .35rem; }
+  .info-card p { font-size: .84rem; color: var(--ink-muted); line-height: 1.65; }
+
+  .split-note {
+    margin-top: 1rem; padding: 1rem 1.1rem; border-radius: 18px;
+    background: linear-gradient(135deg, rgba(91,79,207,0.08), rgba(16,185,129,0.08));
+    border: 1px solid rgba(91,79,207,0.08);
+  }
+  .split-note strong { display: block; margin-bottom: .25rem; }
+  .split-note p { font-size: .84rem; color: var(--ink-muted); line-height: 1.7; }
+
+  /* ── PROBLEM SECTION ── */
+  .problem-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;
+    align-items: start;
+  }
+  .problem-cards { display: flex; flex-direction: column; gap: 1rem; }
+  .problem-card {
+    background: var(--white); border-radius: var(--radius-card);
+    padding: 1.4rem 1.6rem;
+    box-shadow: var(--shadow-card);
+    display: flex; gap: 1rem; align-items: flex-start;
+    transition: transform .2s;
+  }
+  .problem-card:hover { transform: translateX(4px); }
+  .problem-icon {
+    width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .problem-icon.red { background: #FEE2E2; }
+  .problem-icon.orange { background: #FEF3C7; }
+  .problem-icon.blue { background: #DBEAFE; }
+  .problem-card h4 { font-size: .9rem; font-weight: 700; margin-bottom: .25rem; }
+  .problem-card p { font-size: .82rem; color: var(--ink-muted); line-height: 1.6; }
+
+  .problem-visual {
+    background: linear-gradient(135deg, #3B2FA0 0%, #5B4FCF 50%, #7C5CE8 100%);
+    border-radius: var(--radius-card);
+    padding: 2.5rem;
+    color: white; position: relative; overflow: hidden;
+    min-height: 320px; display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .problem-visual::before {
+    content: '🌿'; font-size: 8rem; position: absolute; top: -1rem; right: -1rem;
+    opacity: .2; line-height: 1;
+  }
+  .problem-visual h3 {
+    font-family: 'Instrument Serif', serif; font-size: 1.6rem;
+    margin-bottom: .75rem; line-height: 1.2;
+  }
+  .problem-visual p { font-size: .85rem; opacity: .85; line-height: 1.7; }
+  .dml-badge {
+    display: inline-block; background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 8px; padding: .3rem .75rem; font-size: .72rem;
+    font-weight: 700; margin-bottom: 1rem; letter-spacing: .04em;
+  }
+
+  /* ── PLANTS SECTION ── */
+  .plants-section { background: var(--white); }
+  .plants-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+  }
+  .plant-card {
+    border-radius: var(--radius-card); overflow: hidden;
+    box-shadow: var(--shadow-card); position: relative;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .plant-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+  .plant-header {
+    padding: 2rem;
+    position: relative; overflow: hidden;
+  }
+  .plant-card:first-child .plant-header {
+    background: linear-gradient(135deg, #065F46, #10B981);
+  }
+  .plant-card:last-child .plant-header {
+    background: linear-gradient(135deg, #1E40AF, #3B82F6);
+  }
+  .plant-card:last-child .plant-header h3 {
+    color: #0F172A;
+  }
+  .plant-card:last-child .plant-header .latin {
+    color: #1E293B;
+  }
+  .plant-emoji { font-size: 3rem; margin-bottom: 1rem; display: block; }
+  .plant-header h3 {
+    font-family: 'Instrument Serif', serif; font-size: 1.4rem; color: white;
+    margin-bottom: .25rem;
+  }
+  .plant-header .latin {
+    font-size: .78rem; color: rgba(255,255,255,.75); font-style: italic;
+  }
+  .plant-body { padding: 1.5rem; }
+  .plant-body p { font-size: .85rem; color: var(--ink-muted); line-height: 1.7; margin-bottom: 1rem; }
+  .compound-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .tag {
+    font-size: .72rem; font-weight: 700; padding: .25rem .7rem;
+    border-radius: var(--radius-pill);
+  }
+  .tag.green { background: var(--green-light); color: #065F46; }
+  .tag.blue { background: #DBEAFE; color: #1E40AF; }
+  .tag.violet { background: var(--violet-light); color: var(--violet-deep); }
+
+  .synergy-card {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, var(--violet-light), #E0F2FE);
+    border-radius: var(--radius-card); padding: 2rem;
+    display: flex; gap: 1.5rem; align-items: center;
+    box-shadow: var(--shadow-card);
+  }
+  .synergy-icon { font-size: 3rem; flex-shrink: 0; }
+  .synergy-card h4 { font-size: 1rem; font-weight: 800; margin-bottom: .4rem; color: var(--violet-deep); }
+  .synergy-card p { font-size: .84rem; color: var(--ink-muted); line-height: 1.7; }
+
+  /* ── HOW IT WORKS ── */
+  .how-bg { background: var(--ink); color: white; }
+  .how-bg .section-title { color: white; }
+  .how-bg .section-lead { color: rgba(255,255,255,.6); }
+  .how-bg .section-eyebrow { color: #A78BFA; }
+
+  .steps-flow {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    position: relative; margin-top: 1rem;
+  }
+  .steps-flow::before {
+    content: '';
+    position: absolute; top: 32px; left: 12.5%; right: 12.5%; height: 2px;
+    background: linear-gradient(90deg, var(--violet), var(--green));
+    z-index: 0;
+  }
+  .step {
+    text-align: center; padding: 0 1rem; position: relative; z-index: 1;
+  }
+  .step-bubble {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--violet), #9B8DFF);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.2rem; font-size: 1.5rem;
+    border: 3px solid var(--ink);
+    box-shadow: 0 0 0 3px var(--violet);
+  }
+  .step h4 { font-size: .85rem; font-weight: 700; margin-bottom: .4rem; color: white; }
+  .step p { font-size: .78rem; color: rgba(255,255,255,.55); line-height: 1.6; }
+
+  /* ── NANOPATCH TECH ── */
+  .tech-grid {
+    display: grid; grid-template-columns: 5fr 4fr; gap: 2.5rem;
+    align-items: center;
+  }
+  .tech-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .tech-feat {
+    background: var(--white); border-radius: 16px;
+    padding: 1.2rem; box-shadow: var(--shadow-card);
+    transition: transform .2s;
+  }
+  .tech-feat:hover { transform: translateY(-3px); }
+  .tech-feat-icon { font-size: 1.5rem; margin-bottom: .6rem; }
+  .tech-feat h5 { font-size: .85rem; font-weight: 700; margin-bottom: .3rem; }
+  .tech-feat p { font-size: .78rem; color: var(--ink-muted); line-height: 1.6; }
+
+  .evidence-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .evidence-card {
+    background: var(--white); border-radius: var(--radius-card);
+    padding: 1.25rem 1.3rem; box-shadow: var(--shadow-card);
+    border: 1px solid rgba(91,79,207,0.06);
+  }
+  .evidence-card .kicker {
+    font-size: .72rem; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--violet); font-weight: 800; margin-bottom: .4rem;
+  }
+  .evidence-card h4 { margin-bottom: .45rem; font-size: .98rem; }
+  .evidence-card p, .evidence-card li { font-size: .84rem; color: var(--ink-muted); line-height: 1.65; }
+  .evidence-card ul { padding-left: 1.1rem; display: grid; gap: .45rem; }
+
+  .faq-list { display: grid; gap: .85rem; margin-top: 1.5rem; }
+  .faq-item {
+    background: var(--white); border-radius: 18px; padding: 1rem 1.1rem;
+    box-shadow: var(--shadow-card); border: 1px solid rgba(91,79,207,0.06);
+  }
+  .faq-item strong { display: block; margin-bottom: .35rem; font-size: .92rem; }
+  .faq-item p { color: var(--ink-muted); font-size: .84rem; line-height: 1.7; }
+
+  .nano-diagram {
+    background: linear-gradient(145deg, #EDE9FF, #E0F2FE);
+    border-radius: var(--radius-card); padding: 2rem;
+    text-align: center;
+  }
+  .nano-diagram svg { width: 100%; max-width: 300px; }
+
+  /* ── CONCLUSION ── */
+  .conclusion {
+    background: linear-gradient(135deg, var(--violet-deep) 0%, var(--violet) 50%, #7C5CE8 100%);
+    color: white; text-align: center; padding: 6rem 5vw;
+  }
+  .conclusion .section-eyebrow { color: #C4B5FD; }
+  .conclusion .section-title { color: white; margin: 0 auto 1.5rem; }
+  .conclusion p { color: rgba(255,255,255,.8); max-width: 620px; margin: 0 auto 2.5rem; font-size: .95rem; line-height: 1.8; }
+  .conclusion-cta { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .btn-white {
+    background: white; color: var(--violet);
+    padding: .85rem 2rem; border-radius: var(--radius-pill);
+    font-weight: 800; font-size: .9rem; text-decoration: none;
+    transition: all .2s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+
+  /* ── TEAM SECTION ── */
+  .team-section { padding: 5rem 5vw; }
+  .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
+  .team-card {
+    background: var(--white); border-radius: var(--radius-card);
+    padding: 1.5rem; text-align: center;
+    box-shadow: var(--shadow-card); transition: transform .2s, box-shadow .2s;
+  }
+  .team-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .team-avatar {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--violet), #9B8DFF);
+    margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; color: white; font-weight: 800;
+  }
+  .team-card h4 { font-size: .88rem; font-weight: 700; margin-bottom: .25rem; }
+  .team-card .nim { font-size: .75rem; color: var(--ink-muted); }
+  .team-card .role {
+    display: inline-block; margin-top: .5rem;
+    background: var(--violet-light); color: var(--violet);
+    font-size: .7rem; font-weight: 700; letter-spacing: .04em;
+    padding: .2rem .6rem; border-radius: var(--radius-pill);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,.5);
+    padding: 2rem 5vw; text-align: center; font-size: .8rem;
+  }
+  footer a { color: #A78BFA; text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes floatUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(.95); opacity: .8; }
+    70% { transform: scale(1.05); opacity: .3; }
+    100% { transform: scale(.95); opacity: .8; }
+  }
+  @keyframes orbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .topline { margin-top: 72px; }
+    .hero { grid-template-columns: 1fr; padding-top: 1.5rem; }
+    .hero-visual { height: 320px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .problem-grid, .plants-grid, .tech-grid, .evidence-grid, .info-grid { grid-template-columns: 1fr; }
+    .steps-flow { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .steps-flow::before { display: none; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    nav .nav-links { display: none; }
+  }
+  @media (max-width: 520px) {
+    .stats { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .tech-features { grid-template-columns: 1fr; }
+    .plants-grid { grid-template-columns: 1fr; }
+    .canvas-metrics { grid-template-columns: 1fr; }
+    .synergy-card { flex-direction: column; }
+    .hero-ctas { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🧬 NANOPIPER</div>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#plants">Komposisi</a></li>
+    <li><a href="#innovation">Mekanisme</a></li>
+    <li><a href="#evidence">Bukti</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+</nav>
+
+<div class="topline">
+  <span class="info-pill">Informasi produk</span>
+  <span><strong>NANOPIPER</strong> adalah konsep nanopatch transdermal berbasis tanaman untuk antidiabetes.</span>
+  <span>Dirancang untuk menjelaskan masalah, solusi, komposisi, dan arah pengembangan secara ringkas.</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text fade-in">
+    <div class="hero-eyebrow"><span></span> Product brief · Antidiabetic transdermal patch</div>
+    <h1>NANOPIPER<br>Informasi Produk<br><em>Nanopatch</em> Antidiabetes</h1>
+    <p class="hero-sub">Halaman ini disusun sebagai pusat informasi produk, bukan sekadar presentasi. Pembaca dapat memahami apa itu NANOPIPER, mengapa dibutuhkan, bagaimana cara kerjanya, dan apa saja data yang masih perlu divalidasi.</p>
+    <div class="hero-intent">
+      <div class="intent-row">
+        <span class="intent-chip"><strong>Format:</strong> nanopatch transdermal</span>
+        <span class="intent-chip"><strong>Target:</strong> terapi antidiabetes</span>
+        <span class="intent-chip"><strong>Basis:</strong> ekstrak tanaman Piper</span>
+      </div>
+      <div class="intent-row">
+        <span class="intent-chip">Komposisi dijelaskan secara fungsional</span>
+        <span class="intent-chip">Mekanisme dibuat mudah dipindai</span>
+      </div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#overview" class="btn-primary">Lihat Ringkasan</a>
+      <a href="#plants" class="btn-ghost">Baca Komposisi</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <canvas class="molecule-canvas" id="moleculeCanvas"></canvas>
+    <div class="canvas-overlay">
+      <div class="title">Snapshot produk</div>
+      <div class="canvas-metrics">
+        <div class="canvas-metric">
+          <strong>2 bahan aktif</strong>
+          <span>Piper betle dan Piper retrofractum</span>
+        </div>
+        <div class="canvas-metric">
+          <strong>Transdermal</strong>
+          <span>Dirancang untuk melewati first-pass</span>
+        </div>
+        <div class="canvas-metric">
+          <strong>Nanoenkapsulasi</strong>
+          <span>Untuk stabilitas dan kontrol pelepasan</span>
+        </div>
+        <div class="canvas-metric">
+          <strong>Informasi ringkas</strong>
+          <span>Mudah dipindai oleh pembaca umum</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-team-card">
+    <div class="team-icon">🏆</div>
+    <div class="team-info">
+      <small>Fokus halaman</small>
+      <strong>Produk, manfaat, dan arah pengembangan</strong>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats" id="stats">
+  <div class="stat-card fade-in">
+    <div class="label">Masalah yang dijawab</div>
+    <div class="value">537M+</div>
+    <div class="desc">Beban diabetes global yang terus meningkat</div>
+  </div>
+  <div class="stat-card fade-in">
+    <div class="label">Komponen utama</div>
+    <div class="value">2</div>
+    <div class="desc">Dua spesies Piper dengan peran yang berbeda</div>
+  </div>
+  <div class="stat-card green fade-in">
+    <div class="label">Nilai produk</div>
+    <div class="value">↑ Use</div>
+    <div class="desc">Lebih mudah dijelaskan, dipahami, dan diuji</div>
+  </div>
+  <div class="stat-card fade-in">
+    <div class="label">Jalur penghantaran</div>
+    <div class="value">Skin</div>
+    <div class="desc">Transdermal untuk menghindari hambatan GI</div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="section" id="overview">
+  <div class="section-eyebrow">Ringkasan Produk</div>
+  <div class="problem-grid">
+    <div>
+      <h2 class="section-title">Apa itu NANOPIPER dan mengapa halaman ini penting?</h2>
+      <p class="section-lead">NANOPIPER perlu dibaca sebagai produk informasi: pembaca harus cepat menangkap tujuan, komponen, mekanisme, dan batasan yang jujur. Struktur ini memindahkan fokus dari estetika presentasi ke kegunaan informasi.</p>
+      <div class="info-grid">
+        <div class="info-card fade-in">
+          <div class="eyebrow">Masalah</div>
+          <h4>Pasien butuh opsi yang lebih praktis</h4>
+          <p>Terapi konvensional sering memerlukan kepatuhan tinggi, efek samping, dan proses penggunaan yang tidak selalu user-friendly.</p>
+        </div>
+        <div class="info-card fade-in">
+          <div class="eyebrow">Solusi</div>
+          <h4>Nanopatch transdermal berbasis tanaman</h4>
+          <p>Konsep ini menggabungkan ekstrak bioaktif dengan sistem penghantaran yang lebih terukur dan mudah dipahami.</p>
+        </div>
+        <div class="info-card fade-in">
+          <div class="eyebrow">Nilai informasi</div>
+          <h4>Konten yang bisa dipakai untuk edukasi</h4>
+          <p>Struktur halaman mendukung pembaca awam, peneliti, maupun juri untuk menilai produk secara cepat.</p>
+        </div>
+      </div>
+      <div class="split-note fade-in">
+        <strong>Arah pengembangan web ini</strong>
+        <p>Gunakan halaman sebagai product knowledge center. Artinya, setiap section harus menjawab pertanyaan praktis: apa produknya, untuk siapa, bagaimana bekerja, apa bukti pendukungnya, dan apa yang masih belum final.</p>
+      </div>
+    </div>
+    <div class="problem-visual fade-in">
+      <div class="dml-badge">PRODUCT CONTEXT</div>
+      <h3>Halaman ini sebaiknya menjadi referensi produk, bukan album promosi.</h3>
+      <p>Fokuskan isi pada kejelasan, keterbacaan, dan integritas informasi. Presentasi yang terlalu dekoratif harus diganti dengan struktur yang memudahkan pembaca membandingkan, memahami, dan menindaklanjuti informasi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLANTS -->
+<section class="section plants-section" id="plants">
+  <div class="section-eyebrow">Komposisi</div>
+  <h2 class="section-title">Komponen Aktif dan Peran Fungsionalnya</h2>
+  <p class="section-lead">Agar produktif sebagai halaman informasi, bagian bahan aktif harus menunjukkan peran tiap komponen, bukan hanya menyebut nama tanaman.</p>
+  <div class="plants-grid">
+    <div class="plant-card fade-in">
+      <div class="plant-header">
+        <span class="plant-emoji">🌿</span>
+        <h3>Piper betle</h3>
+        <div class="latin">Sumber aktivitas utama</div>
+      </div>
+      <div class="plant-body">
+        <p>Diposisikan sebagai komponen utama yang menyumbang aktivitas antioksidan dan antihiperglikemik. Untuk halaman informasi, jelaskan fungsi bioaktifnya, bukan hanya latar tradisionalnya.</p>
+        <div class="compound-tags">
+          <span class="tag green">Antioksidan</span>
+          <span class="tag green">Flavonoid</span>
+          <span class="tag violet">Potensi antidiabetes</span>
+          <span class="tag blue">Literatur pendukung</span>
+        </div>
+      </div>
+    </div>
+    <div class="plant-card fade-in">
+      <div class="plant-header">
+        <span class="plant-emoji">🌶️</span>
+        <h3>Piper retrofractum</h3>
+        <div class="latin">Penguat absorpsi dan sinergi</div>
+      </div>
+      <div class="plant-body">
+        <p>Nilai tambah utamanya bukan sekadar bioaktif, tetapi perannya sebagai bioenhancer yang membantu meningkatkan absorpsi dan mendukung sinergi formulasi.</p>
+        <div class="compound-tags">
+          <span class="tag blue">Piperine alkaloids</span>
+          <span class="tag blue">Bioenhancer</span>
+          <span class="tag violet">Permeability support</span>
+          <span class="tag green">Formulation synergy</span>
+        </div>
+      </div>
+    </div>
+    <div class="synergy-card fade-in">
+      <div class="synergy-icon">⚡</div>
+      <div>
+        <h4>Kenapa kombinasi ini masuk akal?</h4>
+        <p>Satu komponen memberi potensi farmakologis, komponen lain membantu menguatkan penyerapan dan memperbaiki performa formula. Untuk web informasi, hubungan ini perlu dijelaskan sederhana agar pembaca tidak hanya mengingat nama tanaman, tetapi mengerti alasan kombinasinya.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-bg" id="innovation">
+  <div class="section-eyebrow">Mekanisme</div>
+  <h2 class="section-title">Bagaimana Produk Ini Mengalir dari Bahan ke Fungsi?</h2>
+  <p class="section-lead">Untuk halaman informasi, alurnya harus mudah dipindai: bahan aktif, pengemasan nano, patch, lalu penyaluran melalui kulit.</p>
+  <div class="steps-flow">
+    <div class="step fade-in">
+      <div class="step-bubble">🌱</div>
+      <h4>Identifikasi bahan</h4>
+      <p>Komponen utama dipilih berdasarkan peran bioaktif yang relevan untuk konteks antidiabetes.</p>
+    </div>
+    <div class="step fade-in">
+      <div class="step-bubble">⚗️</div>
+      <h4>Nanoenkapsulasi</h4>
+      <p>Bahan aktif dibungkus dalam sistem nano untuk membantu stabilitas, distribusi, dan kontrol pelepasan.</p>
+    </div>
+    <div class="step fade-in">
+      <div class="step-bubble">🩹</div>
+      <h4>Formulasi patch</h4>
+      <p>Sistem kemudian dipindahkan ke patch transdermal yang lebih mudah digunakan dan dijelaskan.</p>
+    </div>
+    <div class="step fade-in">
+      <div class="step-bubble">💉</div>
+      <h4>Absorpsi lewat kulit</h4>
+      <p>Rute transdermal membantu menghindari hambatan saluran cerna dan first-pass hepatik.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NANOPATCH TECH -->
+<section class="section" style="padding-top: 5rem;">
+  <div class="section-eyebrow">Apa yang perlu divalidasi</div>
+  <div class="tech-grid">
+    <div>
+      <h2 class="section-title">Jangan hanya menjual ide; tunjukkan apa yang harus diuji</h2>
+      <p class="section-lead">Halaman informasi yang kuat tidak berhenti pada kata-kata seperti “inovatif” atau “canggih”. Ia juga menjelaskan aspek yang harus dibuktikan lewat formulasi, uji stabilitas, dan evaluasi efek.</p>
+      <div class="tech-features">
+        <div class="tech-feat fade-in">
+          <div class="tech-feat-icon">🛡️</div>
+          <h5>Stabilitas formula</h5>
+          <p>Apakah nanoenkapsulasi benar-benar menjaga komponen aktif selama penyimpanan dan penggunaan?</p>
+        </div>
+        <div class="tech-feat fade-in">
+          <div class="tech-feat-icon">⏱️</div>
+          <h5>Pola pelepasan</h5>
+          <p>Berapa lama pelepasan terjadi, dan apakah tetap konsisten pada kondisi penggunaan yang berbeda?</p>
+        </div>
+        <div class="tech-feat fade-in">
+          <div class="tech-feat-icon">🎯</div>
+          <h5>Efektivitas lintas kulit</h5>
+          <p>Seberapa baik komponen aktif menembus kulit dan mencapai target biologisnya?</p>
+        </div>
+        <div class="tech-feat fade-in">
+          <div class="tech-feat-icon">😊</div>
+          <h5>Kenyamanan pengguna</h5>
+          <p>Apakah format patch benar-benar lebih sederhana, lebih nyaman, dan lebih mungkin dipakai rutin?</p>
+        </div>
+      </div>
+    </div>
+    <div class="nano-diagram fade-in">
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer patch -->
+        <rect x="30" y="200" width="240" height="60" rx="12" fill="#EDE9FF" stroke="#5B4FCF" stroke-width="2"/>
+        <text x="150" y="228" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="700" fill="#3B2FA0">TRANSDERMAL PATCH</text>
+        <text x="150" y="248" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9" fill="#6B6894">Polimer matriks + nanopartikel</text>
+
+        <!-- Nanoparticle cluster -->
+        <circle cx="150" cy="130" r="60" fill="none" stroke="#5B4FCF" stroke-width="1.5" stroke-dasharray="4 3" opacity=".4"/>
+        
+        <!-- Core nanoparticle -->
+        <circle cx="150" cy="130" r="32" fill="url(#nanoGrad)"/>
+        <text x="150" y="126" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="8" font-weight="700" fill="white">NANO</text>
+        <text x="150" y="138" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="8" font-weight="700" fill="white">PARTICLE</text>
+
+        <!-- Orbiting dots -->
+        <circle cx="150" cy="88" r="8" fill="#10B981"/>
+        <text x="150" y="91" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="6" font-weight="700" fill="white">PB</text>
+        
+        <circle cx="192" cy="130" r="8" fill="#3B82F6"/>
+        <text x="192" y="133" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="6" font-weight="700" fill="white">PR</text>
+        
+        <circle cx="150" cy="172" r="7" fill="#7C5CE8" opacity=".7"/>
+        <circle cx="108" cy="130" r="7" fill="#F59E0B" opacity=".7"/>
+
+        <!-- Labels -->
+        <text x="150" y="76" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="8" fill="#065F46" font-weight="600">Piper betle</text>
+        <text x="215" y="133" text-anchor="start" font-family="Plus Jakarta Sans" font-size="8" fill="#1E40AF" font-weight="600">Piper retrofractum</text>
+
+        <!-- Arrow down -->
+        <line x1="150" y1="190" x2="150" y2="200" stroke="#5B4FCF" stroke-width="2" marker-end="url(#arr)"/>
+
+        <!-- Skin layers -->
+        <rect x="30" y="260" width="240" height="12" rx="4" fill="#FDE68A" opacity=".6"/>
+        <text x="275" y="270" text-anchor="end" font-family="Plus Jakarta Sans" font-size="8" fill="#92400E">Epidermis</text>
+        <rect x="30" y="272" width="240" height="12" rx="4" fill="#FCD34D" opacity=".5"/>
+        <text x="275" y="282" text-anchor="end" font-family="Plus Jakarta Sans" font-size="8" fill="#92400E">Dermis</text>
+
+        <defs>
+          <radialGradient id="nanoGrad" cx="40%" cy="35%">
+            <stop offset="0%" stop-color="#7C5CE8"/>
+            <stop offset="100%" stop-color="#3B2FA0"/>
+          </radialGradient>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="3" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#5B4FCF"/>
+          </marker>
+        </defs>
+      </svg>
+      <p style="font-size:.78rem; color: var(--ink-muted); margin-top:1rem; text-align:center;">Diagram konseptual sistem nanopatch NANOPIPER</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="evidence">
+  <div class="section-eyebrow">Bukti & arah pengembangan</div>
+  <h2 class="section-title">Apa yang Sudah Kuat, dan Apa yang Masih Perlu Dibuktikan?</h2>
+  <p class="section-lead">Bagian ini penting agar halaman tidak terasa seperti klaim tanpa pengaman. Pengunjung perlu melihat mana yang masih berbasis literatur dan mana yang masih berupa rencana pengujian.</p>
+  <div class="evidence-grid">
+    <div class="evidence-card fade-in">
+      <div class="kicker">Didukung literatur</div>
+      <h4>Rasional ilmiah yang masuk akal</h4>
+      <ul>
+        <li>Tanaman Piper memiliki riwayat penggunaan dan beberapa laporan bioaktivitas yang relevan.</li>
+        <li>Rute transdermal memang menarik untuk mengatasi kendala absorpsi oral.</li>
+        <li>Nanoenkapsulasi lazim digunakan untuk memperbaiki stabilitas dan kontrol pelepasan.</li>
+      </ul>
+    </div>
+    <div class="evidence-card fade-in">
+      <div class="kicker">Masih harus diuji</div>
+      <h4>Validasi yang menentukan apakah produk layak dikembangkan</h4>
+      <ul>
+        <li>Uji formulasi: ukuran partikel, stabilitas, dan karakteristik patch.</li>
+        <li>Uji permeasi kulit: seberapa efektif senyawa aktif melintasi barrier kulit.</li>
+        <li>Uji keamanan dan efektivitas: sebelum klaim manfaat disampaikan lebih jauh.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="split-note fade-in" style="margin-top:1rem;">
+    <strong>Prinsip penulisan yang lebih baik untuk web ini</strong>
+    <p>Gunakan bahasa yang membedakan fakta, hipotesis, dan rencana. Itu membuat web terasa lebih kredibel, berguna, dan profesional bagi pembaca teknis maupun non-teknis.</p>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="section-eyebrow">FAQ</div>
+  <h2 class="section-title">Pertanyaan yang Paling Mungkin Ditanyakan Pengunjung</h2>
+  <p class="section-lead">FAQ membuat halaman lebih produktif karena membantu orang menemukan jawaban tanpa harus membaca seluruh isi dari atas ke bawah.</p>
+  <div class="faq-list">
+    <div class="faq-item fade-in">
+      <strong>Apakah NANOPIPER sudah siap dipakai sebagai produk jadi?</strong>
+      <p>Belum. Dari isi web ini, NANOPIPER sebaiknya diposisikan sebagai konsep atau prototipe yang masih memerlukan formulasi lanjutan, uji stabilitas, dan validasi biologis.</p>
+    </div>
+    <div class="faq-item fade-in">
+      <strong>Mengapa tidak cukup memakai obat oral biasa?</strong>
+      <p>Obat oral tetap penting, tetapi jalur transdermal menawarkan narasi solusi yang berbeda: lebih mudah digambarkan, berpotensi menghindari first-pass, dan lebih menarik sebagai inovasi produk.</p>
+    </div>
+    <div class="faq-item fade-in">
+      <strong>Apa yang harus ditonjolkan pada web ini?</strong>
+      <p>Tonjolkan nilai informasi: ringkasan produk, komposisi, mekanisme, bukti pendukung, status pengembangan, dan batasan yang jujur. Itu membuatnya lebih bernilai daripada sekadar visual lomba.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section" id="team">
+  <div class="section-eyebrow">Kontributor</div>
+  <h2 class="section-title">Tim Pengembang dan Penanggung Jawab</h2>
+  <p class="section-lead">Bagian ini tetap penting, tetapi posisinya sebaiknya mendukung kredibilitas produk, bukan menjadi pusat perhatian utama.</p>
+  <div class="team-grid">
+    <div class="team-card fade-in">
+      <div class="team-avatar">IM</div>
+      <h4>Ibnul Mubarok</h4>
+      <div class="nim">230641100122</div>
+      <span class="role">Team Leader</span>
+    </div>
+    <div class="team-card fade-in">
+      <div class="team-avatar">DS</div>
+      <h4>Dhani Syafreal</h4>
+      <div class="nim">230631100123</div>
+      <span class="role">Researcher</span>
+    </div>
+    <div class="team-card fade-in">
+      <div class="team-avatar">MF</div>
+      <h4>Muhammad Farhan</h4>
+      <div class="nim">240411100233</div>
+      <span class="role">Researcher</span>
+    </div>
+    <div class="team-card fade-in">
+      <div class="team-avatar">YB</div>
+      <h4>Yusfian Braman Tio</h4>
+      <div class="nim">230441100064</div>
+      <span class="role">Researcher</span>
+    </div>
+  </div>
+  <div style="margin-top:1.5rem; text-align:center;">
+    <div class="team-card fade-in" style="display:inline-block; max-width:340px; padding:1.5rem 2rem;">
+      <div class="team-avatar" style="background: linear-gradient(135deg, #10B981, #065F46);">DL</div>
+      <h4>Dr. Laila Khamsatul Muharrami, M.Si.</h4>
+      <div class="nim">Universitas Trunojoyo Madura</div>
+      <span class="role" style="background:#D1FAE5; color:#065F46;">Supervising Lecturer</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section class="conclusion" id="conclusion">
+  <div class="section-eyebrow">Arah pengembangan</div>
+  <h2 class="section-title">Jadikan halaman ini sebagai pusat informasi produk yang hidup</h2>
+  <p>NANOPIPER akan jauh lebih kuat jika diposisikan sebagai product information hub: ringkas, jujur, mudah dipindai, dan berisi hal-hal yang benar-benar dicari pembaca. Dengan struktur seperti ini, web tidak hanya terlihat menarik, tetapi juga membantu orang memahami produk dan menilai kelayakannya.</p>
+  <div class="conclusion-cta">
+    <a href="#overview" class="btn-white">Kembali ke Ringkasan</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 NANOPIPER Product Information Hub · Universitas Trunojoyo Madura</p>
+  <p style="margin-top:.4rem;">Status: konsep/prototipe informasi · fokus pada edukasi produk, komposisi, dan arah pengembangan</p>
+</footer>
+
+<script>
+// ── Molecule Canvas Animation ──
+(function() {
+  const canvas = document.getElementById('moleculeCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, nodes, time = 0;
+
+  const VIOLET = '#5B4FCF', GREEN = '#10B981', LIGHT = '#EDE9FF';
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+    initNodes();
+  }
+
+  function initNodes() {
+    nodes = [];
+    const count = 14;
+    for (let i = 0; i < count; i++) {
+      nodes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 5 + Math.random() * 10,
+        vx: (Math.random() - .5) * .5,
+        vy: (Math.random() - .5) * .5,
+        color: Math.random() > .5 ? VIOLET : GREEN,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    time += .008;
+
+    // Draw connections
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 130) {
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.strokeStyle = `rgba(91,79,207,${0.15 * (1 - dist/130)})`;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Draw nodes
+    nodes.forEach((n, i) => {
+      n.x += n.vx;
+      n.y += n.vy;
+      if (n.x < n.r || n.x > W - n.r) n.vx *= -1;
+      if (n.y < n.r || n.y > H - n.r) n.vy *= -1;
+
+      const pulse = 1 + .15 * Math.sin(time * 2 + n.phase);
+
+      // Glow
+      const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r * 2.5 * pulse);
+      grad.addColorStop(0, n.color + '40');
+      grad.addColorStop(1, 'transparent');
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r * 2.5 * pulse, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Core
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r * pulse, 0, Math.PI * 2);
+      ctx.fillStyle = n.color;
+      ctx.globalAlpha = .85;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    });
+
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  draw();
+})();
+
+// ── Intersection Observer for fade-in ──
+(function() {
+  const els = document.querySelectorAll('.fade-in');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: .12 });
+  els.forEach(el => obs.observe(el));
+})();
+</script>
+
+</body>
+</html>
